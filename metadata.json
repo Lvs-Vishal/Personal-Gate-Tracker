@@ -1,0 +1,6 @@
+{
+  "name": "Operation Comeback",
+  "description": "Personal GATE 2028 study tracker, pre-commitment system, focus timer, and daily accountability log.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

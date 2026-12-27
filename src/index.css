@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #090D10;
+  --color-surface: #10171C;
+  --color-surface-elevated: #151F26;
+  --color-border-hairline: #1D2B35;
+  --color-border-strong: #283B48;
+  --color-ink: #E8EFF4;
+  --color-ink-muted: #8FA3B2;
+  --color-ink-faint: #627482;
+  --color-accent: #14B8A6;
+  --color-accent-hover: #2DD4BF;
+  --color-good: #34D399;
+  --color-warn: #F59E0B;
+  --color-zero: #F87171;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #090D10;
+    color: #E8EFF4;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.008em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #090D10;
+    background-image: radial-gradient(ellipse 80% 45% at 50% -15%, rgba(20, 184, 166, 0.08), transparent 65%);
+    background-repeat: no-repeat;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="time"]::-webkit-calendar-picker-indicator,
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #14B8A6;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090D10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1F2F3A;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2C4150;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Soft intentional elevation for primary cards (no stacked shadows) */
+.card-elevated {
+  background-color: #10171C;
+  border: 1px solid #1D2B35;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* GPU-only heatmap reveal wave — cheap on budget Android devices */
+@keyframes oc-cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.oc-heatmap-cell {
+  animation: oc-cell-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* GPU-only custom cursor hint on desktop fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.oc-custom-cursor,
+  body.oc-custom-cursor a,
+  body.oc-custom-cursor button,
+  body.oc-custom-cursor select,
+  body.oc-custom-cursor input[type="checkbox"],
+  body.oc-custom-cursor input[type="range"] {
+    cursor: none;
+  }
+}
+
+/* Strict reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .oc-heatmap-cell {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
